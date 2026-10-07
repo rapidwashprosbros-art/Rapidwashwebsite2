@@ -11,8 +11,18 @@ script.js       mobile menu, smooth scroll, and the quote form
 assets/         photos and logo
 favicon.svg     browser tab icon
 opengraph.jpg   preview image for social media links
-robots.txt      search engine crawling rules
+robots.txt      search engine crawling rules (points to sitemap.xml)
+sitemap.xml     list of the site's public URLs for search engines
+llms.txt        short plain-text summary of Rapid Wash for AI systems
+llms-full.txt   full plain-text business details and FAQ for AI systems
+agents.md       notes for AI agents helping someone contact Rapid Wash
 ```
+
+## Keeping business details consistent
+
+The business description, services, service area and FAQ appear in several places: the About and FAQ sections of `index.html`, the JSON-LD structured data in `index.html`'s `<head>`, `llms.txt`, `llms-full.txt` and `agents.md`. When any business fact changes, update all of them. The visible FAQ and the FAQPage structured data must say exactly the same thing.
+
+Never add review or rating markup (AggregateRating) unless it reflects real customer reviews shown on the site.
 
 ## Deploy with GitHub Pages (free hosting)
 

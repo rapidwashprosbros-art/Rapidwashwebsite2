@@ -1,0 +1,25 @@
+# Rapid Wash
+
+> Rapid Wash is a locally owned exterior cleaning and Christmas lighting company based in Carthage, Tennessee, serving homeowners in Middle Tennessee.
+
+- Services: Christmas light installation (seasonal), pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences.
+- Customers: homeowners for Christmas lighting; homes and businesses for pressure washing.
+- Quotes are free. Prices are not published; every job is quoted.
+- Christmas lighting process: request a quote, send photos of the areas you want lit, get a free design mockup, request changes, approve the design, then Rapid Wash schedules the job and installs the lights.
+- Contact: call or text (629) 301-1813, or email rapidwashprosbros@gmail.com.
+- Website: https://rapidwash.us/
+
+## Website
+
+- [Home](https://rapidwash.us/): Christmas light installation and exterior cleaning in Middle Tennessee
+- [Christmas lighting](https://rapidwash.us/#christmas-lighting): the seasonal Christmas light installation service
+- [How Christmas lighting works](https://rapidwash.us/#how-it-works): photos, free mockup, changes, approval, installation
+- [Exterior cleaning services](https://rapidwash.us/#services): pressure washing, soft washing, windows, gutters, driveways, sidewalks, patios, fences
+- [About Rapid Wash](https://rapidwash.us/#about): who Rapid Wash is, where it is based and what it does
+- [FAQ](https://rapidwash.us/#faq): answers to common customer questions
+- [Request a quote](https://rapidwash.us/#quote): the free quote form
+
+## Optional
+
+- [Full business information](https://rapidwash.us/llms-full.txt): complete plain-text details and FAQ
+- [Notes for AI agents](https://rapidwash.us/agents.md): how to help someone contact Rapid Wash or request a quote

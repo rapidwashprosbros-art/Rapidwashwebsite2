@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Christmas Light Installation in Middle Tennessee | Rapid Wash" />
   <meta name="twitter:description" content="Make your home shine this Christmas. Professional Christmas lighting in Middle Tennessee, with a free design mockup of your home before anything is installed." />
+  <link rel="canonical" href="https://rapidwash.us/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,21 +28,245 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Rapid Wash",
-    "telephone": "+1-629-301-1813",
-    "email": "rapidwashprosbros@gmail.com",
-    "image": "assets/logo.jpg",
-    "areaServed": [
-      { "@type": "City", "name": "Carthage, TN" },
-      { "@type": "AdministrativeArea", "name": "Smith County, TN" }
-    ],
-    "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Christmas Light Installation" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pressure Washing" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soft Washing" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Window Cleaning" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gutter Cleaning" } }
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://rapidwash.us/#business",
+        "name": "Rapid Wash",
+        "url": "https://rapidwash.us/",
+        "description": "Rapid Wash is a locally owned exterior cleaning and Christmas lighting company based in Carthage, Tennessee, serving homeowners in Middle Tennessee.",
+        "telephone": "+1-629-301-1813",
+        "email": "rapidwashprosbros@gmail.com",
+        "logo": "https://rapidwash.us/assets/logo.jpg",
+        "image": "https://rapidwash.us/assets/logo.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Carthage",
+          "addressRegion": "TN",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Carthage, TN"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Smith County, TN"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Middle Tennessee"
+          }
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Christmas Light Installation",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pressure Washing",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Soft Washing",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Window Cleaning",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Gutter Cleaning",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Driveway Cleaning",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sidewalk Cleaning",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Patio Cleaning",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fence Cleaning",
+              "provider": {
+                "@id": "https://rapidwash.us/#business"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://rapidwash.us/#website",
+        "url": "https://rapidwash.us/",
+        "name": "Rapid Wash",
+        "publisher": {
+          "@id": "https://rapidwash.us/#business"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://rapidwash.us/#webpage",
+        "url": "https://rapidwash.us/",
+        "name": "Christmas Light Installation in Middle Tennessee | Rapid Wash",
+        "isPartOf": {
+          "@id": "https://rapidwash.us/#website"
+        },
+        "about": {
+          "@id": "https://rapidwash.us/#business"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rapidwash.us/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What services does Rapid Wash offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rapid Wash offers Christmas light installation during the holiday season, plus year-round exterior cleaning: pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Rapid Wash install Christmas lights?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Rapid Wash installs Christmas lights for homes in Middle Tennessee. You send photos of the areas you want lit, we create a free design mockup, you can request changes, and once you approve the design we schedule your job and install the lights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Christmas lighting mockup free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The design mockup is free, and you can request changes before anything is installed. Nothing goes up until you've approved the design."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Rapid Wash pressure wash driveways?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Rapid Wash pressure washes driveways, sidewalks and patios using professional pressure washers and surface-cleaning equipment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Rapid Wash soft wash houses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Soft washing is one of Rapid Wash's exterior cleaning services. We use the right pressure and cleaning solutions for different surfaces. Request a free quote and tell us what you'd like cleaned."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Rapid Wash clean windows and gutters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Window cleaning and gutter cleaning are both part of Rapid Wash's exterior cleaning services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What areas does Rapid Wash serve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rapid Wash is based in Carthage, Tennessee, and serves homeowners in Middle Tennessee. If you're not sure whether you're in our area, text your address to (629) 301-1813."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Rapid Wash serve Carthage, TN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Rapid Wash is based in Carthage, Tennessee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get a quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quotes are free. Fill out the quote form on this page or text (629) 301-1813. For Christmas lighting, also send photos of the sides and areas of your home you want lit. Text them to (629) 301-1813 or attach them to your quote email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after I request a quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The quote form opens a pre-filled email in your email app. Press Send so it reaches Rapid Wash, and we'll follow up about your project. For Christmas lighting, we use your photos to create your free mockup, revise it until you're happy, and schedule installation once you approve the design."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contact Rapid Wash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Call or text (629) 301-1813, or email rapidwashprosbros@gmail.com."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -79,6 +304,8 @@
       <a href="#how-it-works" data-close-menu>How It Works</a>
       <a href="#services" data-close-menu>Services</a>
       <a href="#portfolio" data-close-menu>Our Work</a>
+      <a href="#about" data-close-menu>About</a>
+      <a href="#faq" data-close-menu>FAQ</a>
       <hr />
       <a href="tel:6293011813" class="mobile-phone">
         <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -440,6 +667,91 @@
       </div>
     </section>
 
+    <!-- ABOUT RAPID WASH (business facts; keep in sync with llms.txt / llms-full.txt) -->
+    <section id="about" class="bg-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>About Rapid Wash</h2>
+          <p>Rapid Wash is a locally owned exterior cleaning and Christmas lighting company based in Carthage, Tennessee, serving homeowners in Middle Tennessee.</p>
+        </div>
+
+        <dl class="about-facts">
+          <div><dt>What we do</dt><dd>Christmas light installation (seasonal) and year-round exterior cleaning</dd></div>
+          <div><dt>Based in</dt><dd>Carthage, Tennessee</dd></div>
+          <div><dt>Service area</dt><dd>Homeowners in Middle Tennessee. Not sure if we reach you? Text your address to <a href="sms:6293011813">(629) 301-1813</a>.</dd></div>
+          <div><dt>Services</dt><dd>Christmas light installation, pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences</dd></div>
+          <div><dt>Who we work with</dt><dd>Homeowners for Christmas lighting; homes and businesses for pressure washing</dd></div>
+          <div><dt>Contact</dt><dd>Call or text <a href="sms:6293011813">(629) 301-1813</a> &middot; <a href="mailto:rapidwashprosbros@gmail.com">rapidwashprosbros@gmail.com</a></dd></div>
+        </dl>
+
+        <div class="about-different">
+          <h3>What sets Rapid Wash apart</h3>
+          <ul class="check-list">
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>A free design mockup before any Christmas lights go up, with changes until you're happy</li>
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>You can text the team directly at (629) 301-1813</li>
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Locally owned and based in Carthage, Tennessee</li>
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Professional pressure washers and surface-cleaning equipment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (generated from the same source as the FAQPage JSON-LD; keep them identical) -->
+    <section id="faq" class="bg-muted">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Straight answers about Rapid Wash, our services, and how quotes work.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What services does Rapid Wash offer?</summary>
+            <p>Rapid Wash offers Christmas light installation during the holiday season, plus year-round exterior cleaning: pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Rapid Wash install Christmas lights?</summary>
+            <p>Yes. Rapid Wash installs Christmas lights for homes in Middle Tennessee. You send photos of the areas you want lit, we create a free design mockup, you can request changes, and once you approve the design we schedule your job and install the lights.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is the Christmas lighting mockup free?</summary>
+            <p>Yes. The design mockup is free, and you can request changes before anything is installed. Nothing goes up until you've approved the design.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Rapid Wash pressure wash driveways?</summary>
+            <p>Yes. Rapid Wash pressure washes driveways, sidewalks and patios using professional pressure washers and surface-cleaning equipment.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Rapid Wash soft wash houses?</summary>
+            <p>Yes. Soft washing is one of Rapid Wash's exterior cleaning services. We use the right pressure and cleaning solutions for different surfaces. Request a free quote and tell us what you'd like cleaned.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Rapid Wash clean windows and gutters?</summary>
+            <p>Yes. Window cleaning and gutter cleaning are both part of Rapid Wash's exterior cleaning services.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What areas does Rapid Wash serve?</summary>
+            <p>Rapid Wash is based in Carthage, Tennessee, and serves homeowners in Middle Tennessee. If you're not sure whether you're in our area, text your address to <a href="sms:6293011813">(629) 301-1813</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Rapid Wash serve Carthage, TN?</summary>
+            <p>Yes. Rapid Wash is based in Carthage, Tennessee.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get a quote?</summary>
+            <p>Quotes are free. Fill out the quote form on this page or text <a href="sms:6293011813">(629) 301-1813</a>. For Christmas lighting, also send photos of the sides and areas of your home you want lit. Text them to <a href="sms:6293011813">(629) 301-1813</a> or attach them to your quote email.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens after I request a quote?</summary>
+            <p>The quote form opens a pre-filled email in your email app. Press Send so it reaches Rapid Wash, and we'll follow up about your project. For Christmas lighting, we use your photos to create your free mockup, revise it until you're happy, and schedule installation once you approve the design.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can I contact Rapid Wash?</summary>
+            <p>Call or text <a href="sms:6293011813">(629) 301-1813</a>, or email <a href="mailto:rapidwashprosbros@gmail.com">rapidwashprosbros@gmail.com</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- 9. QUOTE FORM (existing behavior) -->
     <section id="quote" class="quote-section">
       <div class="container">
@@ -587,6 +899,8 @@
             <li><a href="#how-it-works">How Christmas Lighting Works</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="#portfolio">Before &amp; After Gallery</a></li>
+            <li><a href="#about">About Rapid Wash</a></li>
+            <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
       </div>
