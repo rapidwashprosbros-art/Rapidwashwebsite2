@@ -1525,21 +1525,13 @@ section {
 
 /* ---------- Final seasonal CTA ---------- */
 
-.cta-seasonal {
-  background: linear-gradient(180deg, hsl(var(--secondary)), hsl(var(--night)));
-}
-
-.cta-seasonal::before {
-  background: radial-gradient(ellipse at 50% 0%, hsl(var(--glow) / 0.14), transparent 65%);
-}
-
-.cta-seasonal .cta-sub {
+.cta-section .cta-sub {
   margin: 2rem auto 0;
   font-size: 1rem;
   opacity: 0.75;
 }
 
-.cta-seasonal .cta-sub a {
+.cta-section .cta-sub a {
   white-space: nowrap;
   font-weight: 700;
   text-decoration: underline;
@@ -1582,7 +1574,7 @@ section {
   font-size: 1rem;
 }
 
-.mobile-cta .btn-glow {
+.mobile-cta [data-scroll-quote] {
   flex: 1;
 }
 
@@ -1993,6 +1985,81 @@ section {
 
 @media (min-width: 1024px) {
   .about-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Pressure-washing hero: the light brand look on the shared hero layout
+   (.hero-seasonal keeps the mobile stacking rules; .hero-pw only recolors)
+   ========================================================================== */
+
+.hero-pw {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.hero-pw::before {
+  background: linear-gradient(135deg, hsl(var(--secondary) / 0.05), hsl(var(--primary) / 0.05));
+}
+
+.hero-pw::after {
+  background: hsl(var(--primary) / 0.1);
+  opacity: 0.7;
+}
+
+.hero-pw .eyebrow {
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.2);
+}
+
+.hero-pw h1 {
+  color: hsl(var(--secondary));
+}
+
+.hero-pw h1 .accent {
+  background: linear-gradient(90deg, hsl(var(--primary)), #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-pw .hero-sub,
+.hero-pw .hero-also {
+  color: hsl(var(--muted-foreground));
+}
+
+.hero-pw .hero-also a {
+  color: hsl(var(--primary));
+}
+
+.hero-pw .hero-also a:hover {
+  color: hsl(var(--secondary));
+}
+
+.hero-pw .hero-image-inner::before {
+  background: hsl(var(--primary) / 0.2);
+}
+
+.hero-pw .hero-image-inner img {
+  border-color: white;
+  background: white;
+}
+
+.hero-pw .hero-badge-icon {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+}
+
+/* 3-step quote process */
+.steps-3 .step-num {
+  background: hsl(var(--primary));
+  color: white;
+}
+
+@media (min-width: 1024px) {
+  .steps-3 {
     grid-template-columns: repeat(3, 1fr);
   }
 }

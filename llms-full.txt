@@ -3,12 +3,12 @@
 > Rapid Wash is a locally owned exterior cleaning and Christmas lighting company based in Carthage, Tennessee, serving homeowners in Middle Tennessee.
 
 Website: https://rapidwash.us/
-Last updated: 2026-10-07
+Last updated: 2026-11-24
 
 ## Business identity
 
 - Name: Rapid Wash
-- Type: exterior cleaning and Christmas lighting company (home services)
+- Type: exterior cleaning company with seasonal Christmas lighting (home services)
 - Based in: Carthage, Tennessee
 - Service area: homeowners in Middle Tennessee. If you are not sure whether an address is in the area, text it to (629) 301-1813.
 - Ownership: locally owned
@@ -17,10 +17,6 @@ Last updated: 2026-10-07
 - Website: https://rapidwash.us/
 
 ## Services
-
-Seasonal:
-
-- Christmas light installation for homes
 
 Year-round exterior cleaning:
 
@@ -32,6 +28,10 @@ Year-round exterior cleaning:
 - Sidewalk cleaning
 - Patio cleaning
 - Fence cleaning
+
+Seasonal:
+
+- Christmas light installation for homes
 
 Rapid Wash uses professional pressure washers and surface-cleaning equipment, and the right pressure and cleaning solutions for different surfaces.
 
@@ -50,6 +50,7 @@ The mockup is free, and customers can request changes before anything is install
 
 - Quotes are free. Prices are not published; every job is quoted.
 - Request a quote with the form at https://rapidwash.us/#quote, by text or call to (629) 301-1813, or by email to rapidwashprosbros@gmail.com.
+- Christmas lighting requests can also use the lighting request form at https://rapidwash.us/lights.html.
 - The website quote form opens a pre-filled email in the customer's email app; the customer presses Send to deliver it.
 
 ## What sets Rapid Wash apart
@@ -68,15 +69,7 @@ The mockup is free, and customers can request changes before anything is install
 
 ### What services does Rapid Wash offer?
 
-Rapid Wash offers Christmas light installation during the holiday season, plus year-round exterior cleaning: pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences.
-
-### Does Rapid Wash install Christmas lights?
-
-Yes. Rapid Wash installs Christmas lights for homes in Middle Tennessee. You send photos of the areas you want lit, we create a free design mockup, you can request changes, and once you approve the design we schedule your job and install the lights.
-
-### Is the Christmas lighting mockup free?
-
-Yes. The design mockup is free, and you can request changes before anything is installed. Nothing goes up until you've approved the design.
+Rapid Wash offers year-round exterior cleaning: pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences. Pressure washing is available for homes and businesses. Rapid Wash also installs Christmas lights during the holiday season.
 
 ### Does Rapid Wash pressure wash driveways?
 
@@ -109,3 +102,11 @@ The quote form opens a pre-filled email in your email app. Press Send so it reac
 ### How can I contact Rapid Wash?
 
 Call or text (629) 301-1813, or email rapidwashprosbros@gmail.com.
+
+### Does Rapid Wash install Christmas lights?
+
+Yes. Rapid Wash installs Christmas lights for homes in Middle Tennessee. You send photos of the areas you want lit, we create a free design mockup, you can request changes, and once you approve the design we schedule your job and install the lights.
+
+### Is the Christmas lighting mockup free?
+
+Yes. The design mockup is free, and you can request changes before anything is installed. Nothing goes up until you've approved the design.

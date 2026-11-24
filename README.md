@@ -6,6 +6,7 @@ A plain HTML/CSS/JS website for Rapid Wash — no build step, no frameworks, no 
 
 ```
 index.html      the whole site
+lights.html     Christmas lighting request form (noindex; sends to formsubmit.co)
 styles.css      all styling
 script.js       mobile menu, smooth scroll, and the quote form
 assets/         photos and logo

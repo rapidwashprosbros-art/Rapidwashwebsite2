@@ -2,7 +2,7 @@
 
 > Rapid Wash is a locally owned exterior cleaning and Christmas lighting company based in Carthage, Tennessee, serving homeowners in Middle Tennessee.
 
-- Services: Christmas light installation (seasonal), pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences.
+- Services: pressure washing, soft washing, window cleaning, gutter cleaning, and cleaning for driveways, sidewalks, patios and fences, plus seasonal Christmas light installation.
 - Customers: homeowners for Christmas lighting; homes and businesses for pressure washing.
 - Quotes are free. Prices are not published; every job is quoted.
 - Christmas lighting process: request a quote, send photos of the areas you want lit, get a free design mockup, request changes, approve the design, then Rapid Wash schedules the job and installs the lights.
@@ -11,10 +11,11 @@
 
 ## Website
 
-- [Home](https://rapidwash.us/): Christmas light installation and exterior cleaning in Middle Tennessee
-- [Christmas lighting](https://rapidwash.us/#christmas-lighting): the seasonal Christmas light installation service
-- [How Christmas lighting works](https://rapidwash.us/#how-it-works): photos, free mockup, changes, approval, installation
+- [Home](https://rapidwash.us/): pressure washing and exterior cleaning in Middle Tennessee
 - [Exterior cleaning services](https://rapidwash.us/#services): pressure washing, soft washing, windows, gutters, driveways, sidewalks, patios, fences
+- [How quotes work](https://rapidwash.us/#how-it-works): request a quote, Rapid Wash follows up, get a free quote
+- [Christmas lighting](https://rapidwash.us/#christmas-lighting): the seasonal Christmas light installation service
+- [Christmas lighting request form](https://rapidwash.us/lights.html): send home details and photos for a lighting mockup
 - [About Rapid Wash](https://rapidwash.us/#about): who Rapid Wash is, where it is based and what it does
 - [FAQ](https://rapidwash.us/#faq): answers to common customer questions
 - [Request a quote](https://rapidwash.us/#quote): the free quote form
