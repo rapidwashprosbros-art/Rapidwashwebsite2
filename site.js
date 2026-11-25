@@ -232,15 +232,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const fee = t && t.tier ? t.tier.fee : 0;
       let year = 0;
       const quotedAll = new Set();
+      const listEl = plan.querySelector("[data-plan-list]");
+      listEl.innerHTML = "";
       [...state.keys()].sort((a, b) => a - b).forEach((i) => {
         const set = state.get(i);
         const { known, quoted } = visitPrice(set);
         quoted.forEach((q) => quotedAll.add(q));
         const visitTotal = set.size ? known + fee : 0;
         year += visitTotal;
+        const priceText = visitTotal ? RW.money(visitTotal) + (quoted.length ? " +" : "") : quoted.length ? "Quoted" : "Pick services";
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${MONTHS[i]} visit</span><strong>${priceText}</strong>`;
+        listEl.append(li);
         const row = document.createElement("div");
         row.className = "visit";
-        row.innerHTML = `<div class="visit-head"><strong>${MONTHS[i]}</strong><span>${visitTotal ? RW.money(visitTotal) + (quoted.length ? " +" : "") : quoted.length ? "Quoted" : "Pick services"}</span></div>`;
+        row.innerHTML = `<div class="visit-head"><strong>${MONTHS[i]}</strong><span>${priceText}</span></div>`;
         const chips = document.createElement("div");
         chips.className = "chips";
         SERVICES.forEach(([key, label]) => {
@@ -259,7 +265,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const visits = state.size;
       plan.querySelector("[data-plan-count]").textContent = visits ? `${visits} visit${visits > 1 ? "s" : ""} a year` : "No visits yet";
       plan.querySelector("[data-plan-year]").textContent = year ? RW.money(year) : "$0";
-      plan.querySelector("[data-plan-month]").textContent = year ? RW.money(year / 12) + "/mo" : "$0/mo";
       plan.querySelector("[data-plan-fee]").textContent = !f.town.value
         ? "Pick your town to add any travel fee."
         : t ? (t.tier ? `${t.tier.label} (${t.name}, about ${t.mi} mi).` : `${t.name} is outside our usual area. Text us to ask.`) : "Travel fee depends on your address.";
@@ -275,13 +280,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!state.size) return (err.textContent = "Pick at least one month first.");
       if (!f.name.value.trim() || !f.phone.value.trim()) return (err.textContent = "Add your name and phone number.");
       err.textContent = "";
-      const lines = [...state.keys()].sort((a, b) => a - b).map((i) => `- ${MONTHS[i]}: ${[...state.get(i)].map((k) => SERVICES.find((s) => s[0] === k)[1]).join(", ")}`);
+      const prices = [...plan.querySelectorAll("[data-plan-list] strong")].map((s) => s.textContent);
+      const lines = [...state.keys()].sort((a, b) => a - b).map((i, n) => `- ${MONTHS[i]} (${prices[n]}): ${[...state.get(i)].map((k) => SERVICES.find((s) => s[0] === k)[1]).join(", ")}`);
       RW.sendEmail(`Plan Request from ${f.name.value} - ${state.size} visits/year`, [
         `Name: ${f.name.value}`, `Phone: ${f.phone.value}`, f.email.value && `Email: ${f.email.value}`,
         `Town: ${f.town.value || "Not given"}`, f.address.value && `Address: ${f.address.value}`,
         `Home: ${f.homeSqft.value || "?"} sq ft, ${f.stories.value}-story`, `Concrete: ${f.concreteSqft.value || "?"} sq ft`,
         "", "Visits:", ...lines, "",
-        `Website estimate: ${plan.querySelector("[data-plan-year]").textContent}/year (${plan.querySelector("[data-plan-month]").textContent})`,
+        `Website estimate: ${plan.querySelector("[data-plan-year]").textContent} for the year, billed per visit`,
         plan.querySelector("[data-plan-quoted]").textContent,
         f.notes.value && `Notes: ${f.notes.value}`,
       ]);

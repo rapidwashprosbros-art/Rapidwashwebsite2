@@ -571,9 +571,10 @@ pages["plans.html"] = head({
         <aside class="plan-summary" aria-live="polite">
           <span class="kicker kicker-light">Your plan</span>
           <p data-plan-count>No visits yet</p>
-          <div class="big" data-plan-year>$0</div>
-          <div class="per" data-plan-month>$0/mo</div>
-          <p>Estimated per year, from our rates: house soft wash ${rate(R.soft1)}/sq ft (1-story) or ${rate(R.soft2)}/sq ft (2-story), concrete ${rate(R.concrete)}/sq ft.</p>
+          <div class="per">Billed per visit. You only pay when we come out.</div>
+          <ul class="plan-list" data-plan-list></ul>
+          <div class="plan-total"><span>Estimated year total</span><strong data-plan-year>$0</strong></div>
+          <p>Estimated from our rates: house soft wash ${rate(R.soft1)}/sq ft (1-story) or ${rate(R.soft2)}/sq ft (2-story), concrete ${rate(R.concrete)}/sq ft.</p>
           <p data-plan-fee></p>
           <p data-plan-quoted></p>
           <hr />

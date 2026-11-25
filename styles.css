@@ -2326,3 +2326,10 @@ a.method { display: block; transition: border-color 0.2s ease, transform 0.2s ea
 a.method:hover { border-color: hsl(var(--primary)); transform: translateY(-2px); }
 /* Let grid children shrink below their content width on narrow phones */
 .teaser-grid > *, .cols > *, .plan-grid > *, .area-grid > *, .service-rows-wrap > * { min-width: 0; }
+/* Plan summary: billed per visit */
+.plan-summary .per { font-size: 1rem; margin: 0.25rem 0 1rem; }
+.plan-list { list-style: none; margin: 0; padding: 0; }
+.plan-list li { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 1.05rem; }
+.plan-list strong { font-size: 1.25rem; }
+.plan-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.9rem; color: rgba(255, 255, 255, 0.75); }
+.plan-total strong { color: white; font-size: 1.5rem; }
