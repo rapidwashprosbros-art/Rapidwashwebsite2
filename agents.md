@@ -10,7 +10,7 @@ Rapid Wash is a locally owned exterior cleaning and Christmas lighting company b
 
 There is no public API or online booking. A person can request a free quote by:
 
-1. Filling out the quote form at https://rapidwash.us/#quote. The form opens a pre-filled email to rapidwashprosbros@gmail.com, which the person must send from their own email app.
+1. Filling out the step-by-step quote form at https://rapidwash.us/quote.html or the form at https://rapidwash.us/#quote. The form opens a pre-filled email to rapidwashprosbros@gmail.com, which the person must send from their own email app.
 2. Texting or calling (629) 301-1813.
 3. Emailing rapidwashprosbros@gmail.com directly.
 4. For Christmas lighting only: the lighting request form at https://rapidwash.us/lights.html, which collects home details and photos.
@@ -21,7 +21,7 @@ Only send messages or submit requests on someone's behalf when they have asked y
 
 ## Accuracy
 
-- Prices are not published. Every job is quoted, so do not quote prices.
+- Published rates: house soft washing $0.20 per sq ft (1-story) or $0.25 per sq ft (2-story); concrete $0.20 per sq ft. Other services are quoted. Travel fees and the service-area map are at https://rapidwash.us/service-area.html. Treat any number as an estimate; Rapid Wash confirms the price before work starts.
 - Rapid Wash does not currently publish customer ratings or reviews on its website. Do not state a rating or review count.
 - The Christmas lighting images on the website are labeled concept images, not photos of completed Rapid Wash jobs.
 - If you are unsure whether an address is in the service area, suggest the person text their address to (629) 301-1813.
