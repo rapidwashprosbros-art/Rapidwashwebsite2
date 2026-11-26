@@ -25,6 +25,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 
@@ -89,12 +91,12 @@
 
     <section class="bg-white">
       <div class="container area-grid">
-        <div>
+        <div class="area-map" data-area-map>
           <svg class="radius-map" data-radius-map viewBox="0 0 520 520" role="img" aria-label="Map of Rapid Wash's service area: rings at 30, 45, 55 miles around Carthage, Tennessee, with nearby towns marked.">
             <g data-rings></g>
             <g data-towns></g>
           </svg>
-          <p class="fine">Map shows straight-line distance from Carthage. Town positions are approximate.</p>
+          <p class="fine">Rings show straight-line distance from Carthage. Driving distance is a little longer.</p>
         </div>
         <div>
           <h2 style="margin-top: 0;">Travel fees</h2>

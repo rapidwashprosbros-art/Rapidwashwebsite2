@@ -175,6 +175,58 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ---------- Service area: real map tiles (Leaflet) ----------
+  // Replaces the drawn SVG only when Leaflet loaded; otherwise the SVG stays as the fallback.
+  const areaMap = document.querySelector("[data-area-map]");
+  if (areaMap && window.L) {
+    const box = document.createElement("div");
+    box.className = "leaflet-area";
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", areaMap.querySelector(".radius-map").getAttribute("aria-label"));
+    areaMap.prepend(box);
+    const svgMap = areaMap.querySelector(".radius-map");
+    svgMap.style.display = "none";
+    try {
+    const touch = window.matchMedia("(pointer: coarse)").matches; // don't trap page scrolling on phones
+    const m = L.map(box, { scrollWheelZoom: false, dragging: !touch, tap: false, zoomSnap: 0.25 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(m);
+
+    const HOME = [36.2523, -85.9516];
+    const BLUE = "#0ea5e9";
+    [...RW.FEES].reverse().forEach((t, i) => {
+      // i: 0 = outermost (55 mi, lightest) ... 2 = innermost (30 mi, strongest)
+      L.circle(HOME, {
+        radius: t.max * 1609.34, color: BLUE, weight: 2, opacity: [0.5, 0.7, 1][i],
+        dashArray: ["2 7", "6 6", null][i], fillColor: BLUE, fillOpacity: [0.05, 0.08, 0.14][i], interactive: false,
+      }).addTo(m);
+      L.marker([HOME[0] + t.max / 69, HOME[1]], {
+        icon: L.divIcon({ className: "ring-tag", html: `${t.max} mi`, iconSize: null }), interactive: false, keyboard: false,
+      }).addTo(m);
+    });
+
+    RW.TOWNS.forEach(([name, lat, lon]) => {
+      if (name === "South Carthage") return;
+      const home = name === "Carthage";
+      const t = RW.town(name);
+      L.circleMarker([lat, lon], { radius: home ? 8 : 5, color: "#fff", weight: 2, fillColor: home ? BLUE : "#0f172a", fillOpacity: 1 })
+        .bindTooltip(home ? "Carthage, home base" : `${name}: ${t.mi} mi, ${t.tier ? t.tier.label.toLowerCase() : "ask us"}`, {
+          permanent: home, direction: "right", offset: [8, 0], className: home ? "town-tip home" : "town-tip",
+        })
+        .addTo(m);
+    });
+
+    m.fitBounds(L.latLng(HOME).toBounds(RW.FEES.at(-1).max * 1609.34 * 2), { padding: [8, 8] });
+    } catch (err) {
+      // Fall back to the drawn map rather than leaving an empty box.
+      box.remove();
+      svgMap.style.display = "";
+      console.error(err);
+    }
+  }
+
   // ---------- Plan builder ----------
   const plan = document.querySelector("[data-plan]");
   if (plan) {

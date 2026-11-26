@@ -2333,3 +2333,10 @@ a.method:hover { border-color: hsl(var(--primary)); transform: translateY(-2px);
 .plan-list strong { font-size: 1.25rem; }
 .plan-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.9rem; color: rgba(255, 255, 255, 0.75); }
 .plan-total strong { color: white; font-size: 1.5rem; }
+/* Service area: real map (Leaflet) with a light blue tint */
+.leaflet-area { position: relative; z-index: 0; isolation: isolate; aspect-ratio: 1 / 1; border-radius: 1rem; overflow: hidden; border: 1px solid hsl(var(--border)); background: #eef6fb; font-family: inherit; }
+.leaflet-area .leaflet-tile-pane { filter: grayscale(1) sepia(0.2) hue-rotate(170deg) saturate(1.8) brightness(1.03); }
+.ring-tag { transform: translate(-50%, -50%); white-space: nowrap; background: white; color: hsl(var(--primary)); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 999px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2); }
+.leaflet-tooltip.town-tip { font-family: 'Outfit', sans-serif; font-size: 13px; color: hsl(var(--secondary)); border: none; border-radius: 6px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); padding: 3px 8px; }
+.leaflet-tooltip.town-tip.home { font-weight: 800; color: hsl(var(--primary)); }
+.leaflet-tooltip.town-tip::before { display: none; }

@@ -467,16 +467,20 @@ pages["service-area.html"] = head({
   title: "Service Area &amp; Travel Fees | Rapid Wash, Carthage TN",
   desc: `Rapid Wash is based in Carthage, TN and works up to about ${RW.FEES.at(-1).max} miles out. No travel fee within ${RW.FEES[0].max} miles. See the map and check your town.`,
   url: "service-area.html",
+  // Real map tiles via Leaflet; if it fails to load, site.js keeps the drawn SVG map.
+  extra: `
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>`,
 }) + header("service-area.html") + `
   <main>${pageHero({ crumb: '<a href="index.html">Home</a> / Service Area', kicker: "Where We Work", h1: "Based in Carthage. Working about 55 miles out.", sub: `No travel fee within ${RW.FEES[0].max} miles of Carthage. Farther out, a small travel fee per visit covers the drive.` })}
     <section class="bg-white">
       <div class="container area-grid">
-        <div>
+        <div class="area-map" data-area-map>
           <svg class="radius-map" data-radius-map viewBox="0 0 520 520" role="img" aria-label="Map of Rapid Wash's service area: rings at ${RW.FEES.map((t) => t.max).join(", ")} miles around Carthage, Tennessee, with nearby towns marked.">
             <g data-rings></g>
             <g data-towns></g>
           </svg>
-          <p class="fine">Map shows straight-line distance from Carthage. Town positions are approximate.</p>
+          <p class="fine">Rings show straight-line distance from Carthage. Driving distance is a little longer.</p>
         </div>
         <div>
           <h2 style="margin-top: 0;">Travel fees</h2>
