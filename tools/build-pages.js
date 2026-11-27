@@ -112,14 +112,14 @@ function head({ title, desc, url, extra = "", robots = "index, follow" }) {
   <meta property="og:description" content="${desc}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${SITE}${url}" />
-  <meta property="og:image" content="${SITE}opengraph.jpg" />
+  <meta property="og:image" content="${SITE}og-pressure-washing.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Rapid Wash: pressure washing and exterior cleaning in Middle Tennessee. Free quotes: (629) 301-1813." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${desc}" />
-  <meta name="twitter:image" content="${SITE}opengraph.jpg" />
+  <meta name="twitter:image" content="${SITE}og-pressure-washing.jpg" />
   <link rel="canonical" href="${SITE}${url}" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
