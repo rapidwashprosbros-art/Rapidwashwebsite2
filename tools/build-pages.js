@@ -74,7 +74,7 @@ const SERVICES = [
   },
   {
     slug: "gutter-cleaning", name: "Gutter Cleaning", short: "Gutters", quote: "Gutter Cleaning",
-    tag: "Clean out and wash down", img: "assets/jobs/hero-whole-house.jpg", imgAlt: "Rapid Wash on the job at a two-story home",
+    tag: "Clean out and wash down", img: "assets/jobs/n-gutter-mist.jpg", imgAlt: "Spraying the gutter line from the ground",
     line: "Gutters cleaned out and the outsides pressure washed.",
     h1: "Gutter cleaning in Middle Tennessee",
     sub: "Gutters cleaned out so water can drain, and the outsides washed so they look clean from the street.",
@@ -498,7 +498,7 @@ pages["our-work.html"] = head({
           <figure data-cat="new"><img src="assets/jobs/g-new-build-porch.jpg" alt="New build front porch" loading="lazy" /><figcaption>New build front porch</figcaption></figure>
           <figure data-cat="concrete"><img src="assets/jobs/c-ac-pad.jpg" alt="AC pad mid-wash" loading="lazy" /><figcaption>AC pad mid-wash</figcaption></figure>
           <figure data-cat="new"><img src="assets/jobs/g-new-build-siding.jpg" alt="New build siding" loading="lazy" /><figcaption>New build siding</figcaption></figure>
-          <figure data-cat="new"><img src="assets/jobs/g-new-build-side.jpg" alt="New build siding and steps" loading="lazy" /><figcaption>New build siding and steps</figcaption></figure>
+          <figure data-cat="new"><img src="assets/jobs/n-gray-house-side.jpg" alt="Gray house, cleaned up" loading="lazy" /><figcaption>Gray house, cleaned up</figcaption></figure>
           <figure data-cat="house"><img src="assets/jobs/after-white-house-side.jpg" alt="Siding and gutter line, finished" loading="lazy" /><figcaption>Siding and gutter line, finished</figcaption></figure>
           <figure data-cat="deck"><img src="assets/jobs/after-back-deck.jpg" alt="Back deck, finished" loading="lazy" /><figcaption>Back deck, finished</figcaption></figure>
           <figure data-cat="deck"><img src="assets/jobs/after-deck-rails.jpg" alt="Deck rails, finished" loading="lazy" /><figcaption>Deck rails, finished</figcaption></figure>
