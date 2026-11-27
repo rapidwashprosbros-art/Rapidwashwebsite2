@@ -231,6 +231,8 @@
   .pk-dock .pk-todo a{color:#7dd3fc;text-decoration:underline}
   .pk-dock button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;cursor:pointer;background:#0ea5e9;color:#fff}
   .pk-dock button:disabled{background:#334155;cursor:default}
+  .pk-dock .pk-next{background:#fff;color:#0f172a}
+  .pk-dock .pk-next[hidden]{display:none}
   @media (min-width:900px){.pk-dock{bottom:20px}}`;
   document.head.appendChild(css);
 
@@ -258,7 +260,20 @@
   const dock = document.createElement("div"); dock.className = "pk-dock"; dock.setAttribute("role", "status");
   const msg = document.createElement("span"); msg.className = "pk-msg";
   const save = btn("Save my picks", "Save my picks", savePicks);
-  dock.append(msg, save); document.body.appendChild(dock);
+  // Jump to the next unlocked spot on this page; opens a hidden slider tab if that's where it is.
+  const next = btn("Show next", "Show the next spot that still needs a lock", () => {
+    const sl = real.find((s) => !state.locked[s.key] && s.host);
+    if (!sl) return;
+    const ba = sl.host.closest("[data-ba]");
+    if (ba && ba.hidden) {
+      const tab = main.querySelector('[data-ba-tabs="' + ba.dataset.baGroup + '"] [data-ba-tab="' + ba.dataset.baName + '"]');
+      if (tab) tab.click();
+    }
+    sl.host.scrollIntoView({ behavior: "smooth", block: "center" });
+    sl.ui.bar.animate([{ boxShadow: "0 0 0 0 #0ea5e9" }, { boxShadow: "0 0 0 8px rgba(14,165,233,0)" }], { duration: 700, iterations: 3 });
+  });
+  next.className = "pk-next";
+  dock.append(msg, next, save); document.body.appendChild(dock);
 
   let note = "";
   function renderAll() {
@@ -291,6 +306,10 @@
       });
     } else box.textContent = "All pages done. Tap Save my picks on the Home page.";
     msg.append(box);
+    // List what's still open on this page, so it's clear what "7 of 10" is missing.
+    const open = real.filter((s) => !state.locked[s.key]).map((s) => s.name || s.key);
+    if (open.length) { const o = document.createElement("span"); o.className = "pk-todo"; o.textContent = "Not locked here: " + open.join(", "); msg.append(o); }
+    next.hidden = !open.length;
   }
 
   function picks() {
