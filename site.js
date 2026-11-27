@@ -101,6 +101,32 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
+  // ---------- Job clips: play only while on screen (saves data); controls instead if motion is reduced ----------
+  const clips = document.querySelectorAll("video[data-autoplay]");
+  if (clips.length) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      clips.forEach((v) => (v.controls = true));
+    } else {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) e.target.play().catch(() => (e.target.controls = true));
+        else e.target.pause();
+      }), { threshold: 0.4 });
+      clips.forEach((v) => io.observe(v));
+    }
+  }
+
+  // ---------- Our Work: filter photos by job type ----------
+  const filter = document.querySelector("[data-work-filter]");
+  if (filter) {
+    const buttons = filter.querySelectorAll("[data-filter]");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      buttons.forEach((x) => x.setAttribute("aria-pressed", x === b));
+      document.querySelectorAll("[data-work-grid] figure").forEach((fig) => {
+        fig.hidden = b.dataset.filter !== "all" && fig.dataset.cat !== b.dataset.filter;
+      });
+    }));
+  }
+
   // ---------- Service list: photo follows the hovered row ----------
   const peek = document.querySelector("[data-peek-img]");
   if (peek) {

@@ -28,7 +28,7 @@ const R = RW.RATES;
 const SERVICES = [
   {
     slug: "house-washing", name: "House Soft Washing", short: "House Washing", quote: "House Soft Washing",
-    tag: "Siding, brick, trim", img: "assets/patio-clean-3.jpg", imgAlt: "Clean house exterior",
+    tag: "Siding, brick, trim", img: "assets/jobs/house-wash-front.jpg", imgAlt: "Rapid Wash house wash on a two-story home",
     line: "Low-pressure cleaning that lifts mildew, algae and dirt off siding without blasting it.",
     h1: "House soft washing in Middle Tennessee",
     sub: "Mildew, algae and everyday grime come off your siding with a cleaning solution and low pressure, not brute force.",
@@ -39,7 +39,7 @@ const SERVICES = [
   },
   {
     slug: "driveway-cleaning", name: "Driveway & Concrete Cleaning", short: "Driveways & Concrete", quote: "Driveways & Concrete",
-    tag: "Driveways, sidewalks, patios", img: "assets/clean-driveway.jpg", imgAlt: "Clean concrete driveway",
+    tag: "Driveways, sidewalks, patios", img: "assets/jobs/patio-half-clean.jpg", imgAlt: "Concrete patio half cleaned, showing the clean line",
     line: "Pressure washing for driveways, sidewalks, patios and brick that lifts years of buildup.",
     h1: "Driveway & concrete cleaning in Middle Tennessee",
     sub: "Driveways, sidewalks, patios and brick, pressure washed back to an even, clean finish.",
@@ -51,7 +51,7 @@ const SERVICES = [
   },
   {
     slug: "deck-fence-cleaning", name: "Deck & Fence Cleaning", short: "Decks & Fences", quote: "Decks & Fences",
-    tag: "Wood fences, decks, railings", img: "assets/deck-after.jpg", imgAlt: "Clean white deck railing",
+    tag: "Wood fences, decks, railings", img: "assets/jobs/deck-finished.jpg", imgAlt: "Back deck after cleaning",
     line: "Decks, railings and wood fences cleaned of mildew, algae and dirt.",
     h1: "Deck & fence cleaning in Middle Tennessee",
     sub: "Green, gray and grimy railings, decks and wood fences, cleaned back to their real color.",
@@ -63,7 +63,7 @@ const SERVICES = [
   },
   {
     slug: "window-cleaning", name: "Window Cleaning", short: "Windows", quote: "Window Cleaning",
-    tag: "Inside and out, glass and mirrors", img: "assets/patio-clean-2.jpg", imgAlt: "Clean stone walkway beside a home",
+    tag: "Inside and out, glass and mirrors", img: "assets/jobs/new-build-siding.jpg", imgAlt: "Siding and windows on a home",
     line: "Interior and exterior windows, glass and mirrors, for homes and businesses.",
     h1: "Window cleaning in Middle Tennessee",
     sub: "Interior and exterior windows, glass and mirrors, for homes and businesses, on its own or with another job.",
@@ -74,7 +74,7 @@ const SERVICES = [
   },
   {
     slug: "gutter-cleaning", name: "Gutter Cleaning", short: "Gutters", quote: "Gutter Cleaning",
-    tag: "Clean out and wash down", img: "assets/roof-gutters.jpg", imgAlt: "Gutter and roofline being cleaned",
+    tag: "Clean out and wash down", img: "assets/jobs/roof-gutter-wand.jpg", imgAlt: "Gutters being cleaned from the roofline",
     line: "Gutters cleaned out and the outsides pressure washed.",
     h1: "Gutter cleaning in Middle Tennessee",
     sub: "Gutters cleaned out so water can drain, and the outsides washed so they look clean from the street.",
@@ -85,7 +85,7 @@ const SERVICES = [
   },
   {
     slug: "new-construction-cleaning", name: "New Construction Cleanup", short: "New Construction", quote: "New Construction Cleanup",
-    tag: "Post-build pressure washing", img: "assets/patio-clean-1.jpg", imgAlt: "Clean patio stones",
+    tag: "Post-build pressure washing", img: "assets/jobs/new-build-front.jpg", imgAlt: "New build ready for cleanup",
     line: "Pressure washing the dirt, mud and grime a build leaves behind.",
     h1: "New construction cleanup in Middle Tennessee",
     sub: "Mud, dust and construction grime pressure washed off a new build before move-in or listing.",
@@ -449,14 +449,64 @@ pages["our-work.html"] = head({
 
     <section class="bg-muted">
       <div class="container">
-        <div class="section-header"><h2>More examples</h2></div>
-        <div class="work-grid">
-          <figure><img src="assets/clean-driveway.jpg" alt="Clean concrete driveway" loading="lazy" /><figcaption>Driveway</figcaption></figure>
-          <figure><img src="assets/roof-gutters.jpg" alt="Roofline and gutters being cleaned" loading="lazy" /><figcaption>Roofline and gutters</figcaption></figure>
-          <figure><img src="assets/patio-clean-1.jpg" alt="Clean patio" loading="lazy" /><figcaption>Patio</figcaption></figure>
-          <figure><img src="assets/patio-clean-2.jpg" alt="Clean stone walkway" loading="lazy" /><figcaption>Stone walkway</figcaption></figure>
-          <figure><img src="assets/patio-clean-3.jpg" alt="Clean exterior" loading="lazy" /><figcaption>Exterior</figcaption></figure>
-          <figure><img src="assets/deck-after.jpg" alt="Clean deck railing" loading="lazy" /><figcaption>Deck railing</figcaption></figure>
+        <div class="section-header"><span class="kicker">On the Job</span><h2>Watch it come clean</h2><p>Short clips from our own jobs.</p></div>
+        <div class="reels">
+          <figure class="reel">
+            <video muted loop playsinline preload="none" poster="assets/jobs/clip-wand-concrete.jpg" data-autoplay aria-label="Cutting a clean line through a dirty porch slab">
+              <source src="assets/jobs/clip-wand-concrete.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Cutting a clean line through a dirty porch slab</figcaption>
+          </figure>
+          <figure class="reel">
+            <video muted loop playsinline preload="none" poster="assets/jobs/clip-surface-cleaner.jpg" data-autoplay aria-label="Surface cleaner on concrete, no stripes">
+              <source src="assets/jobs/clip-surface-cleaner.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Surface cleaner on concrete, no stripes</figcaption>
+          </figure>
+          <figure class="reel">
+            <video muted loop playsinline preload="none" poster="assets/jobs/clip-wand-stripe.jpg" data-autoplay aria-label="Rinsing a walkway clean">
+              <source src="assets/jobs/clip-wand-stripe.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Rinsing a walkway clean</figcaption>
+          </figure>
+          <figure class="reel">
+            <video muted loop playsinline preload="none" poster="assets/jobs/clip-gutter-pole.jpg" data-autoplay aria-label="Washing gutters from the ground">
+              <source src="assets/jobs/clip-gutter-pole.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Washing gutters from the ground</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white">
+      <div class="container">
+        <div class="section-header"><span class="kicker">Job Photos</span><h2>From our jobs</h2><p>Real Rapid Wash jobs. No stock photos.</p></div>
+        <div class="ba-tabs work-filter" role="group" aria-label="Filter photos" data-work-filter>
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="house">House washing</button>
+          <button type="button" aria-pressed="false" data-filter="concrete">Concrete</button>
+          <button type="button" aria-pressed="false" data-filter="deck">Decks &amp; gutters</button>
+          <button type="button" aria-pressed="false" data-filter="new">New construction</button>
+        </div>
+        <div class="work-grid" data-work-grid>
+          <figure data-cat="house"><img src="assets/jobs/house-wash-front.jpg" alt="House wash, two-story home" loading="lazy" /><figcaption>House wash, two-story home</figcaption></figure>
+          <figure data-cat="house"><img src="assets/jobs/house-wash-wide.jpg" alt="House wash, front porch and dormers" loading="lazy" /><figcaption>House wash, front porch and dormers</figcaption></figure>
+          <figure data-cat="house"><img src="assets/jobs/siding-before.jpg" alt="Siding before a soft wash" loading="lazy" /><figcaption>Siding before a soft wash</figcaption></figure>
+          <figure data-cat="concrete"><img src="assets/jobs/porch-half-clean.jpg" alt="Porch slab, half cleaned" loading="lazy" /><figcaption>Porch slab, half cleaned</figcaption></figure>
+          <figure data-cat="concrete"><img src="assets/jobs/porch-half-clean-2.jpg" alt="Same slab, the clean line moving across" loading="lazy" /><figcaption>Same slab, the clean line moving across</figcaption></figure>
+          <figure data-cat="concrete"><img src="assets/jobs/porch-clean-line.jpg" alt="Clean line on a stained slab" loading="lazy" /><figcaption>Clean line on a stained slab</figcaption></figure>
+          <figure data-cat="concrete"><img src="assets/jobs/patio-half-clean.jpg" alt="Patio, cleaned half against dirty half" loading="lazy" /><figcaption>Patio, cleaned half against dirty half</figcaption></figure>
+          <figure data-cat="concrete"><img src="assets/jobs/concrete-pad-before.jpg" alt="Concrete pad before cleaning" loading="lazy" /><figcaption>Concrete pad before cleaning</figcaption></figure>
+          <figure data-cat="concrete"><img src="assets/jobs/porch-finished.jpg" alt="Covered porch, finished" loading="lazy" /><figcaption>Covered porch, finished</figcaption></figure>
+          <figure data-cat="deck"><img src="assets/jobs/deck-before.jpg" alt="Deck before cleaning" loading="lazy" /><figcaption>Deck before cleaning</figcaption></figure>
+          <figure data-cat="deck"><img src="assets/jobs/deck-underside.jpg" alt="Deck and railing, washed" loading="lazy" /><figcaption>Deck and railing, washed</figcaption></figure>
+          <figure data-cat="deck"><img src="assets/jobs/deck-finished.jpg" alt="Back deck, finished" loading="lazy" /><figcaption>Back deck, finished</figcaption></figure>
+          <figure data-cat="deck"><img src="assets/jobs/roof-gutter-wand.jpg" alt="Gutters, cleaned from the roofline" loading="lazy" /><figcaption>Gutters, cleaned from the roofline</figcaption></figure>
+          <figure data-cat="new"><img src="assets/jobs/new-build-front.jpg" alt="New build, ready for cleanup" loading="lazy" /><figcaption>New build, ready for cleanup</figcaption></figure>
+          <figure data-cat="new"><img src="assets/jobs/new-build-mud.jpg" alt="Construction mud on a new walkway" loading="lazy" /><figcaption>Construction mud on a new walkway</figcaption></figure>
+          <figure data-cat="new"><img src="assets/jobs/new-build-siding.jpg" alt="New build siding and trim" loading="lazy" /><figcaption>New build siding and trim</figcaption></figure>
+          <figure data-cat="new"><img src="assets/jobs/new-build-patio.jpg" alt="New build patio, washed down" loading="lazy" /><figcaption>New build patio, washed down</figcaption></figure>
         </div>
       </div>
     </section>
