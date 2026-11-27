@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const before = stage.querySelector("img:not(.clean-after)");
     const hint = scene.querySelector(".clean-hint");
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (hint) hint.textContent = coarse ? "Swipe across the photo to clean it" : "Move your cursor across the photo to clean it";
+    if (hint) hint.textContent = coarse ? "Keep scrolling to wash it" : "Move your cursor across the photo to clean it";
     const canvas = document.createElement("canvas");
     canvas.className = "clean-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -171,8 +171,8 @@ document.addEventListener("DOMContentLoaded", () => {
       cells = new Uint8Array(COLS * ROWS); wiped = 0; last = null;
       scene.classList.add("is-wipe");
     };
-    const brush = (x, y) => {
-      const rad = Math.max(45, canvas.width * 0.07);
+    const brush = (x, y, size) => {
+      const rad = size || Math.max(45, canvas.width * 0.07);
       const g = ctx.createRadialGradient(x, y, rad * 0.35, x, y, rad);
       g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
@@ -194,7 +194,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       brush(x, y); last = { x, y };
       scene.classList.add("has-wiped"); // hint steps aside once they've got it
-      if (wiped / cells.length > DONE_AT) { done = true; scene.classList.add("is-clean"); setTimeout(regrow, REGROW_AFTER); }
+      finishIfClean();
+    };
+    // Phones reset when the photo is scrolled away (see below); computers regrow on a timer.
+    const finishIfClean = () => {
+      if (wiped / cells.length <= DONE_AT) return;
+      done = true; scene.classList.add("is-clean");
+      if (!coarse) setTimeout(regrow, REGROW_AFTER);
     };
     // After a full clean, the grime slowly grows back so the next visitor (or another pass) can clean it again.
     const regrow = () => {
@@ -210,6 +216,34 @@ document.addEventListener("DOMContentLoaded", () => {
     if (before.decode) before.decode().then(draw, () => {});
     if (before.complete && before.naturalWidth) draw();
     window.addEventListener("resize", draw);
+
+    // Phones: scrolling past sweeps a cleaning path back and forth across the photo, row by row,
+    // like working a driveway. The page is never pinned. A finger drag still cleans too.
+    if (coarse) {
+      const SWEEP_ROWS = 5;
+      let swept = 0, ticking = false;
+      const sweep = () => {
+        ticking = false;
+        if (!cells) return;
+        const r = stage.getBoundingClientRect(), vh = window.innerHeight;
+        // Photo is back below the screen: put the grime back so scrolling down cleans it again.
+        if (r.top >= vh && (done || swept > 0)) { done = false; width = 0; swept = 0; draw(); scene.classList.remove("is-clean", "has-wiped"); return; }
+        if (done) return;
+        // 0 as the photo's top enters the bottom of the screen, 1 as it reaches the top
+        const p = Math.min(1, Math.max(0, (vh - r.top) / vh));
+        const size = (canvas.height / SWEEP_ROWS) * 0.75;
+        ctx.globalCompositeOperation = "destination-out";
+        while (swept < p) {
+          swept = Math.min(p, swept + 0.003);
+          const row = Math.min(SWEEP_ROWS - 1, Math.floor(swept * SWEEP_ROWS)), f = swept * SWEEP_ROWS - row;
+          const fx = row % 2 ? 1 - f : f;
+          brush(fx * canvas.width, ((row + 0.5) / SWEEP_ROWS) * canvas.height, size);
+        }
+        scene.classList.toggle("has-wiped", swept > 0.35);
+        if (swept >= 1) { done = true; scene.classList.add("is-clean"); } // the whole path ran: fade the last bits
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+    }
     console.assert(DONE_AT > 0.5, "clean scene should need more than half wiped before finishing");
   }
 
