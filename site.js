@@ -137,22 +137,71 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---------- Scroll-to-clean scene ----------
-  // The "after" photo wipes over the "before" photo as the section scrolls past.
+  // ---------- Wipe-to-clean scene ----------
+  // The dirty photo is painted on a canvas over the clean one; the cursor (or a sideways swipe) erases it.
+  // Page scrolling is never held. Without JS the clean photo simply shows.
   const scene = document.querySelector("[data-clean-scene]");
-  if (scene && !reduceMotion) {
-    scene.classList.add("is-live");
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const rect = scene.getBoundingClientRect();
-      const travel = rect.height - window.innerHeight;
-      const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
-      scene.style.setProperty("--clean", (p * 100).toFixed(1) + "%");
-      scene.classList.toggle("is-clean", p > 0.85);
+  if (scene) {
+    const stage = scene.querySelector(".clean-sticky");
+    const before = stage.querySelector("img:not(.clean-after)");
+    const hint = scene.querySelector(".clean-hint");
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (hint) hint.textContent = coarse ? "Swipe across the photo to clean it" : "Move your cursor over the photo to clean it";
+    const canvas = document.createElement("canvas");
+    canvas.className = "clean-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    stage.insertBefore(canvas, stage.querySelector(".clean-shade"));
+    const ctx = canvas.getContext("2d");
+    const COLS = 32, ROWS = 18; // coverage grid: finish once most cells are wiped
+    const DONE_AT = 0.55;
+    let cells = null, wiped = 0, width = 0, last = null, done = false;
+
+    const draw = () => {
+      if (done || !before.naturalWidth) return;
+      const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (Math.round(r.width) === width && canvas.height) return; // ignore height-only resizes (mobile URL bar)
+      width = Math.round(r.width);
+      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+      // object-fit: cover, same as the <img>
+      const s = Math.max(canvas.width / before.naturalWidth, canvas.height / before.naturalHeight);
+      const w = before.naturalWidth * s, h = before.naturalHeight * s;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.drawImage(before, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      cells = new Uint8Array(COLS * ROWS); wiped = 0; last = null;
+      scene.classList.add("is-wipe");
     };
-    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
+    const brush = (x, y) => {
+      const rad = Math.max(45, canvas.width * 0.07);
+      const g = ctx.createRadialGradient(x, y, rad * 0.35, x, y, rad);
+      g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+      const cx = Math.floor((x / canvas.width) * COLS), cy = Math.floor((y / canvas.height) * ROWS);
+      const span = Math.ceil(((rad * 0.6) / canvas.width) * COLS);
+      for (let i = -span; i <= span; i++) for (let j = -span; j <= span; j++) {
+        const gx = cx + i, gy = cy + j, k = gy * COLS + gx;
+        if (gx >= 0 && gx < COLS && gy >= 0 && gy < ROWS && !cells[k]) { cells[k] = 1; wiped++; }
+      }
+    };
+    const wipe = (e) => {
+      if (done || !cells) return;
+      const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
+      const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+      ctx.globalCompositeOperation = "destination-out";
+      if (last) { // fill the gap between fast moves
+        const d = Math.hypot(x - last.x, y - last.y), step = Math.max(10, canvas.width * 0.02);
+        for (let t = step; t < d; t += step) brush(last.x + ((x - last.x) * t) / d, last.y + ((y - last.y) * t) / d);
+      }
+      brush(x, y); last = { x, y };
+      if (wiped / cells.length > DONE_AT) { done = true; scene.classList.add("is-clean"); }
+    };
+    stage.addEventListener("pointermove", wipe);
+    ["pointerleave", "pointercancel", "pointerup"].forEach((ev) => stage.addEventListener(ev, () => { last = null; }));
+    before.loading = "eager"; // the canvas needs this photo up front
+    before.addEventListener("load", draw);
+    if (before.decode) before.decode().then(draw, () => {});
+    if (before.complete && before.naturalWidth) draw();
+    window.addEventListener("resize", draw);
+    console.assert(DONE_AT > 0.5, "clean scene should need more than half wiped before finishing");
   }
 
   // ---------- Service area: town lookup ----------
