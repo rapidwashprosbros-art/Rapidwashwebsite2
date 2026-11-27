@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const before = stage.querySelector("img:not(.clean-after)");
     const hint = scene.querySelector(".clean-hint");
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (hint) hint.textContent = coarse ? "Swipe across the photo to clean it" : "Move your cursor over the photo to clean it";
+    if (hint) hint.textContent = coarse ? "Swipe across the photo to clean it" : "Move your cursor across the photo to clean it";
     const canvas = document.createElement("canvas");
     canvas.className = "clean-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -154,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ctx = canvas.getContext("2d");
     const COLS = 32, ROWS = 18; // coverage grid: finish once most cells are wiped
     const DONE_AT = 0.55;
+    const REGROW_AFTER = 2500, REGROW_MS = 6000; // keep REGROW_MS in sync with .is-regrow in styles.css
     let cells = null, wiped = 0, width = 0, last = null, done = false;
 
     const draw = () => {
@@ -192,7 +193,15 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let t = step; t < d; t += step) brush(last.x + ((x - last.x) * t) / d, last.y + ((y - last.y) * t) / d);
       }
       brush(x, y); last = { x, y };
-      if (wiped / cells.length > DONE_AT) { done = true; scene.classList.add("is-clean"); }
+      scene.classList.add("has-wiped"); // hint steps aside once they've got it
+      if (wiped / cells.length > DONE_AT) { done = true; scene.classList.add("is-clean"); setTimeout(regrow, REGROW_AFTER); }
+    };
+    // After a full clean, the grime slowly grows back so the next visitor (or another pass) can clean it again.
+    const regrow = () => {
+      done = false; width = 0; draw();           // repaint the dirty photo while it's invisible
+      scene.classList.add("is-regrow");          // slow fade-in instead of the quick fade-out
+      scene.classList.remove("is-clean", "has-wiped");
+      setTimeout(() => scene.classList.remove("is-regrow"), REGROW_MS);
     };
     stage.addEventListener("pointermove", wipe);
     ["pointerleave", "pointercancel", "pointerup"].forEach((ev) => stage.addEventListener(ev, () => { last = null; }));
