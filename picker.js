@@ -77,6 +77,27 @@
     ["g-new-build-mid", "New build porch, mid-wash", "new"],
     ["g-new-build-door", "New build back door and slab", "new"],
     ["g-new-build-front-video", "New build front, cleaned up", "new"],
+    // more concrete (added at the end so saved picks keep their place)
+    ["c-sc-contrast", "Surface cleaner leaving a clean path", "concrete"],
+    ["c-sc-slab", "Surface cleaner, even passes on a slab", "concrete"],
+    ["c-sc-back-porch", "Surface cleaner on a back porch", "concrete"],
+    ["c-sc-edge", "Surface cleaner up to the porch edge", "concrete"],
+    ["c-sc-walkway", "Clean strip along a porch wall", "concrete"],
+    ["c-door-line", "Clean line by the porch door", "concrete"],
+    ["c-door-stains", "Stains coming off by the door", "concrete"],
+    ["c-clean-path", "Clean path through a dirty slab", "concrete"],
+    ["c-bright-stripe", "Fresh clean stripe on a slab", "concrete"],
+    ["c-stains-spray", "Lifting rust stains off a porch", "concrete"],
+    ["c-post-wand", "Cleaning around a porch post", "concrete"],
+    ["c-post-edge", "Edging along a porch post", "concrete"],
+    ["c-grass-edge", "Edging a slab along the grass", "concrete"],
+    ["c-steps-stripe", "Clean stripe across a step", "concrete"],
+    ["c-steps-wet", "Front steps mid-clean", "concrete"],
+    ["c-wet-patch", "Porch slab, half washed", "concrete"],
+    ["c-wand-feet", "Porch slab mid-wash", "concrete"],
+    ["c-ac-pad", "AC pad mid-wash", "concrete"],
+    ["c-nb-slab", "New build patio slab, cleaned up", "concrete"],
+    ["c-drive-new", "New build driveway, on the job", "concrete"],
   ].map(([id, label, cat]) => ({ id, label, cat, alt: label, src: J + id + ".jpg" }));
   // Before/after pairs for the sliders and the scroll scene. "older" = photos from the old site.
   const PAIRS = [
