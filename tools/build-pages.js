@@ -99,7 +99,7 @@ const SERVICES = [
 // ---------- Shared chrome ----------
 const NAV = [["services.html", "Services"], ["our-work.html", "Before &amp; After"], ["service-area.html", "Service Area"], ["plans.html", "Plans"], ["about.html", "About"]];
 
-function head({ title, desc, url, extra = "" }) {
+function head({ title, desc, url, extra = "", robots = "index, follow" }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,7 +107,7 @@ function head({ title, desc, url, extra = "" }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
   <meta name="description" content="${desc}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="${robots}" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${desc}" />
   <meta property="og:type" content="website" />
@@ -162,7 +162,6 @@ function header(active) {
 
     <div class="mobile-menu" id="mobileMenu">
       ${mlinks}
-      <a href="index.html#christmas-lighting" class="nav-seasonal" data-close-menu><span class="glow-dot" aria-hidden="true"></span>Christmas Lighting</a>
       <hr />
       <a href="tel:6293011813" class="mobile-phone">
         ${I.phone}
@@ -191,7 +190,7 @@ ${mobileCta ? `  <!-- MOBILE STICKY CTA -->
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="assets/logo.jpg" alt="Rapid Wash Logo" />
-          <p>Professional residential and commercial pressure washing, plus seasonal Christmas light installation, making Middle Tennessee homes shine, one property at a time.</p>
+          <p>Professional residential and commercial pressure washing, making Middle Tennessee homes shine, one property at a time.</p>
         </div>
 
         <div>
@@ -225,7 +224,6 @@ ${mobileCta ? `  <!-- MOBILE STICKY CTA -->
             <li><a href="service-area.html">Service Area &amp; Travel Fees</a></li>
             <li><a href="plans.html">Maintenance Plans</a></li>
             <li><a href="about.html">About Rapid Wash</a></li>
-            <li><a href="index.html#christmas-lighting">Christmas Lighting</a></li>
             <li><a href="index.html#faq">FAQ</a></li>
           </ul>
         </div>
@@ -349,7 +347,7 @@ ${SERVICES.map((s, i) => `          <li class="service-row"><a href="${s.slug}.h
             <div><h3>${s.name}</h3><p>${s.line}</p></div>
             <span class="arrow">${I.arrow}</span>
           </a></li>`).join("\n")}
-          <li class="service-row"><a href="index.html#christmas-lighting" data-peek="assets/christmas-concept-roofline.jpg">
+          <li class="service-row"><a href="christmas-lighting.html" data-peek="assets/christmas-concept-roofline.jpg">
             <span class="num">07</span>
             <div><h3>Christmas Lighting</h3><p>Seasonal. Send photos, get a free design mockup, and approve it before anything goes up.</p></div>
             <span class="arrow">${I.arrow}</span>
@@ -774,6 +772,45 @@ pages["quote.html"] = head({
     </div>
   </main>
 ` + footer(false) + scripts;
+
+
+pages["christmas-lighting.html"] = head({
+  title: "Christmas Light Installation | Rapid Wash, Middle Tennessee",
+  desc: "Seasonal Christmas light installation from Rapid Wash in Carthage, TN. Send photos, get a free design mockup, and approve it before anything goes up.",
+  url: "christmas-lighting.html",
+  robots: "noindex, follow",
+}) + header("") + `
+  <main>${pageHero({ crumb: '<a href="index.html">Home</a> / <a href="services.html">Services</a> / Christmas Lighting', kicker: "Seasonal Service", h1: "Professional Christmas Lighting in Middle Tennessee", sub: "Send photos of your home, get a free design mockup, and approve it before anything goes up.", cta: q("Christmas Lighting"), ctaText: "Get My Christmas Lighting Quote" })}
+    <section class="bg-white">
+      <div class="container split">
+        <div class="split-copy">
+          <h2>Lights done right, with a free mockup first</h2>
+          <p>
+            You want the house to look great for the holidays, without spending a weekend on a ladder untangling strands. Rapid Wash brings the same care we put into every exterior cleaning job to hanging your Christmas lights, so your home looks clean, finished, and ready for the season.
+          </p>
+          <ul class="check-list">
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>A home that stands out on your street</li>
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>A professional-looking, consistent installation</li>
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Your time and weekends back</li>
+            <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>A free design mockup before anything is installed</li>
+          </ul>
+          <p class="split-note">
+            Every home is different. Send us photos of the areas you want lit and we'll create a free design mockup. You can request changes before anything is installed.
+          </p>
+          <div class="split-actions">
+            <a href="quote.html?service=Christmas%20Lighting" class="btn btn-primary btn-lg">Get My Christmas Lighting Quote</a>
+            <a href="lights.html" class="btn btn-outline btn-lg">Use the Lighting Request Form</a>
+          </div>
+        </div>
+        <div class="split-visual">
+          <img src="assets/christmas-concept-roofline.jpg" alt="Example concept image: a roof gable outlined with straight, evenly spaced warm white Christmas lights" width="1200" height="900" loading="lazy" />
+          <span class="concept-tag">Concept image</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+` + footer() + scripts;
 
 for (const [file, html] of Object.entries(pages)) fs.writeFileSync(path.join(ROOT, file), html.replace(/\n{3,}/g, "\n\n"));
 

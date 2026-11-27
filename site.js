@@ -215,10 +215,15 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
     const touch = window.matchMedia("(pointer: coarse)").matches; // don't trap page scrolling on phones
     const m = L.map(box, { scrollWheelZoom: false, dragging: !touch, tap: false, zoomSnap: 0.25 });
+    // If the tile server is blocked or down (no tile ever loads), show the drawn map instead of broken squares.
+    let tileOk = false;
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(m);
+    })
+      .on("tileload", () => { tileOk = true; })
+      .on("tileerror", () => { if (!tileOk && box.isConnected) { m.remove(); box.remove(); svgMap.style.display = ""; } })
+      .addTo(m);
 
     const HOME = [36.2523, -85.9516];
     const BLUE = "#0ea5e9";
