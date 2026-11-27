@@ -151,6 +151,53 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.className = "clean-canvas";
     canvas.setAttribute("aria-hidden", "true");
     stage.insertBefore(canvas, stage.querySelector(".clean-shade"));
+    // Water layer: a wet sheen that dries off and droplets that spray from the cleaning edge (skipped for reduced motion).
+    const fx = document.createElement("canvas");
+    fx.className = "clean-fx";
+    fx.setAttribute("aria-hidden", "true");
+    stage.insertBefore(fx, stage.querySelector(".clean-shade"));
+    const fxc = fx.getContext("2d");
+    const sheens = [], drops = [];
+    let fxRunning = false, fxLast = 0;
+    const splash = (x, y, rad, count) => {
+      if (reduceMotion) return;
+      sheens.push({ x, y, r: rad, age: 0 });
+      if (sheens.length > 70) sheens.shift();
+      const unit = fx.width / 900; // scale motion to the canvas size
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2, d = rad * (0.55 + Math.random() * 0.5), sp = (0.08 + Math.random() * 0.18) * unit;
+        drops.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.05 * unit,
+          s: (1.2 + Math.random() * 1.8) * Math.max(1, unit), age: 0, life: 420 + Math.random() * 560 });
+      }
+      if (drops.length > 260) drops.splice(0, drops.length - 260);
+      if (!fxRunning) { fxRunning = true; fxLast = performance.now(); requestAnimationFrame(fxFrame); }
+    };
+    const fxFrame = (now) => {
+      const dt = Math.min(50, now - fxLast); fxLast = now;
+      fxc.clearRect(0, 0, fx.width, fx.height);
+      const unit = fx.width / 900;
+      for (let i = sheens.length - 1; i >= 0; i--) { // wet look that dries over ~1.4s
+        const s = sheens[i]; s.age += dt;
+        const k = 1 - s.age / 1400;
+        if (k <= 0) { sheens.splice(i, 1); continue; }
+        const g = fxc.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+        g.addColorStop(0, `rgba(200, 228, 255, ${0.22 * k})`); g.addColorStop(0.6, `rgba(200, 228, 255, ${0.1 * k})`); g.addColorStop(1, "rgba(200, 228, 255, 0)");
+        fxc.fillStyle = g; fxc.beginPath(); fxc.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxc.fill();
+      }
+      for (let i = drops.length - 1; i >= 0; i--) { // droplets fly out, fall a little and fade
+        const p = drops[i]; p.age += dt;
+        if (p.age >= p.life) { drops.splice(i, 1); continue; }
+        p.vy += 0.0009 * unit * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        const k = 1 - p.age / p.life;
+        // a short see-through streak along the direction of travel reads as flying water, not beads
+        fxc.strokeStyle = `rgba(225, 242, 255, ${0.68 * k})`; fxc.lineWidth = p.s; fxc.lineCap = "round";
+        fxc.beginPath(); fxc.moveTo(p.x - p.vx * 28, p.y - p.vy * 28); fxc.lineTo(p.x, p.y); fxc.stroke();
+        fxc.fillStyle = `rgba(255, 255, 255, ${0.55 * k})`; // glint at the leading edge
+        fxc.beginPath(); fxc.arc(p.x, p.y, p.s * 0.45, 0, Math.PI * 2); fxc.fill();
+      }
+      if (sheens.length || drops.length) requestAnimationFrame(fxFrame);
+      else { fxRunning = false; fxc.clearRect(0, 0, fx.width, fx.height); }
+    };
     const ctx = canvas.getContext("2d");
     const COLS = 32, ROWS = 18; // coverage grid: finish once most cells are wiped
     const DONE_AT = 0.55;
@@ -163,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (Math.round(r.width) === width && canvas.height) return; // ignore height-only resizes (mobile URL bar)
       width = Math.round(r.width);
       canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+      fx.width = canvas.width; fx.height = canvas.height;
       // object-fit: cover, same as the <img>
       const s = Math.max(canvas.width / before.naturalWidth, canvas.height / before.naturalHeight);
       const w = before.naturalWidth * s, h = before.naturalHeight * s;
@@ -193,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let t = step; t < d; t += step) brush(last.x + ((x - last.x) * t) / d, last.y + ((y - last.y) * t) / d);
       }
       brush(x, y); last = { x, y };
+      splash(x, y, Math.max(45, canvas.width * 0.07), 2);
       scene.classList.add("has-wiped"); // hint steps aside once they've got it
       finishIfClean();
     };
@@ -221,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // like working a driveway. The page is never pinned. A finger drag still cleans too.
     if (coarse) {
       const SWEEP_ROWS = 5;
-      let swept = 0, ticking = false;
+      let swept = 0, ticking = false, sweepSteps = 0;
       const sweep = () => {
         ticking = false;
         if (!cells) return;
@@ -236,8 +285,10 @@ document.addEventListener("DOMContentLoaded", () => {
         while (swept < p) {
           swept = Math.min(p, swept + 0.003);
           const row = Math.min(SWEEP_ROWS - 1, Math.floor(swept * SWEEP_ROWS)), f = swept * SWEEP_ROWS - row;
-          const fx = row % 2 ? 1 - f : f;
-          brush(fx * canvas.width, ((row + 0.5) / SWEEP_ROWS) * canvas.height, size);
+          const across = row % 2 ? 1 - f : f;
+          const bx = across * canvas.width, by = ((row + 0.5) / SWEEP_ROWS) * canvas.height;
+          brush(bx, by, size);
+          if (++sweepSteps % 4 === 0) splash(bx, by, size, 3);
         }
         scene.classList.toggle("has-wiped", swept > 0.35);
         if (swept >= 1) { done = true; scene.classList.add("is-clean"); } // the whole path ran: fade the last bits
