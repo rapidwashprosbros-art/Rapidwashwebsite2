@@ -44,6 +44,39 @@
     ["after-new-build-back", "New build back patio, cleaned up", "new"],
     ["after-new-build-patio", "New build patio, cleaned up", "new"],
     ["hero-whole-house", "Two-story house wash, on the job", "house"],
+    // 4:5 tiles cut from the rest of Levi's photos and video frames
+    ["g-back-deck-wide", "Back deck and steps, finished", "deck"],
+    ["g-deck-rails", "Covered deck rails, cleaned", "deck"],
+    ["g-deck-video-wide", "Back deck from the yard, finished", "deck"],
+    ["g-deck-boards-mid", "Deck boards mid-clean", "deck"],
+    ["g-white-railing", "White deck railing and porch", "deck"],
+    ["g-picket-fence", "White picket fence", "deck"],
+    ["g-long-porch", "Long covered porch, finished", "concrete"],
+    ["g-covered-patio", "Covered patio, finished", "concrete"],
+    ["g-patio-line", "Clean line on a back patio, mid-wash", "concrete"],
+    ["g-porch-stains", "Rust and dirt coming off a porch slab", "concrete"],
+    ["g-surface-cleaner", "Surface cleaner on a porch slab", "concrete"],
+    ["g-steps-mid", "Concrete steps mid-clean", "concrete"],
+    ["g-porch-wand", "Porch slab mid-clean", "concrete"],
+    ["g-gray-siding", "Gray siding, finished", "house"],
+    ["g-siding-window", "Siding and window trim, finished", "house"],
+    ["g-white-siding-ac", "White siding, finished", "house"],
+    ["g-soffit", "Soffit and trim", "house"],
+    ["g-siding-gutter", "Siding and gutter line", "house"],
+    ["g-cape-cod-front", "Two-story house wash, on the job", "house"],
+    ["g-cape-cod-yard", "Two-story house from the yard, mid-job", "house"],
+    ["g-cape-cod-close", "Two-story house wash in progress", "house"],
+    ["g-rig-setup", "Set up at a two-story home", "house"],
+    ["g-whole-house", "Whole-house wash in progress", "house"],
+    ["g-gutter-pole", "Cleaning gutters from the ground", "house"],
+    ["g-white-siding-walk", "White vinyl siding up close", "house"],
+    ["g-siding-ac", "Siding along the AC side", "house"],
+    ["g-new-build-porch", "New build front porch", "new"],
+    ["g-new-build-side", "New build siding and steps", "new"],
+    ["g-new-build-siding", "New build siding", "new"],
+    ["g-new-build-mid", "New build porch, mid-wash", "new"],
+    ["g-new-build-door", "New build back door and slab", "new"],
+    ["g-new-build-front-video", "New build front, cleaned up", "new"],
   ].map(([id, label, cat]) => ({ id, label, cat, alt: label, src: J + id + ".jpg" }));
   // Before/after pairs for the sliders and the scroll scene. "older" = photos from the old site.
   const PAIRS = [
@@ -53,6 +86,9 @@
     ["deck-steps", "Deck steps", "deck and steps", J + "before-deck-steps.jpg", J + "after-deck-steps.jpg"],
     ["old-driveway", "Driveway (older photo)", "driveway", "assets/concrete-before.jpg", "assets/concrete-after.jpg"],
     ["old-railing", "Deck railing (older photo)", "deck railing", "assets/deck-before.jpg", "assets/deck-after.jpg"],
+    // added later: kept at the end so saved picks keep pointing at the same pairs
+    ["back-deck-b", "Back deck (after: rails up close)", "back deck", J + "before-back-deck.jpg", J + "after-back-deck-rails.jpg"],
+    ["back-deck-c", "Back deck (after: wide from yard)", "back deck", J + "before-back-deck.jpg", J + "after-back-deck-video.jpg"],
   ].map(([id, label, noun, before, after]) => ({ id, label, noun, before, after }));
 
   const main = document.querySelector("main") || document.body;
@@ -90,9 +126,9 @@
     const key = tab ? "slider-tab" + pos : PAGE + ":slider" + pos;
     const range = ba.querySelector("input[type=range]");
     add(key, tab ? "Slider tab " + pos : "Slider", PAIRS, ba, (o) => {
-      before.src = o.before; before.alt = o.label.replace(/ \(older photo\)/, "") + " before cleaning";
-      after.src = o.after; after.alt = o.label.replace(/ \(older photo\)/, "") + " after cleaning";
-      if (tab) tab.textContent = o.label.replace(/ \(older photo\)/, "");
+      before.src = o.before; before.alt = o.label.replace(/ \(.*\)$/, "") + " before cleaning";
+      after.src = o.after; after.alt = o.label.replace(/ \(.*\)$/, "") + " after cleaning";
+      if (tab) tab.textContent = o.label.replace(/ \(.*\)$/, "");
       if (range) range.setAttribute("aria-label", o.label + ": drag to compare before and after");
     }, idxOf(PAIRS, (x) => x.before.endsWith(file(before))));
   });
