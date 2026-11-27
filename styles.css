@@ -222,6 +222,7 @@ button {
   display: flex;
   background: none;
   border: none;
+  color: hsl(var(--foreground)); /* buttons otherwise take the browser's color, which is white in dark mode */
   padding: 0.5rem;
   z-index: 50;
   cursor: pointer;
@@ -2292,7 +2293,7 @@ section {
 .wiz .form-error { color: #fca5a5; display: block; min-height: 1.25rem; margin-top: 0.5rem; }
 .wiz-fee { color: hsl(var(--primary)); font-weight: 600; margin-top: 0.75rem; min-height: 1.5rem; }
 .wiz-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; align-items: center; }
-.wiz-nav .btn-back { background: none; border: 1px solid rgba(255, 255, 255, 0.3); color: white; }
+.wiz-nav .btn-back { background: none; border: 1px solid hsl(var(--border)); color: hsl(var(--foreground)); }
 .wiz-hint { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
 .wiz-done { text-align: center; padding: 2rem 0; }
 .wiz-done .quote-success-icon { margin: 0 auto 1.5rem; }
