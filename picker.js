@@ -7,6 +7,9 @@
   // Pages that have photos; a page is "done" when every slot on it is locked.
   const PAGES = ["index", "our-work", "services", "house-washing", "driveway-cleaning", "deck-fence-cleaning",
     "window-cleaning", "gutter-cleaning", "new-construction-cleaning"];
+  const PAGE_NAMES = { index: "Home", "our-work": "Before & After", services: "Services", "house-washing": "House Washing",
+    "driveway-cleaning": "Driveways", "deck-fence-cleaning": "Decks & Fences", "window-cleaning": "Windows",
+    "gutter-cleaning": "Gutters", "new-construction-cleaning": "New Construction" };
 
   const CLIPS = [
     ["surface-cleaner", "Surface cleaner on a porch slab, no streaks"],
@@ -224,6 +227,8 @@
     width:min(560px,calc(100% - 32px));display:flex;gap:8px;align-items:center;background:#0f172a;color:#fff;
     border-radius:16px;padding:10px 12px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35)}
   .pk-dock .pk-msg{flex:1;min-width:0}
+  .pk-dock .pk-todo{display:block;margin-top:4px;font-weight:500;font-size:13px;color:#cbd5e1}
+  .pk-dock .pk-todo a{color:#7dd3fc;text-decoration:underline}
   .pk-dock button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;cursor:pointer;background:#0ea5e9;color:#fff}
   .pk-dock button:disabled{background:#334155;cursor:default}
   @media (min-width:900px){.pk-dock{bottom:20px}}`;
@@ -275,6 +280,17 @@
     const done = PAGES.filter((p) => (state.pageKeys[p] || []).length && state.pageKeys[p].every((k) => state.locked[k])).length;
     msg.textContent = note || ("This page: " + here + " of " + real.length + " locked · Pages done: " + done + " of " + PAGES.length);
     note = "";
+    // Tappable list of pages that still have unlocked spots (or haven't been opened yet).
+    const todo = PAGES.filter((p) => !((state.pageKeys[p] || []).length && state.pageKeys[p].every((k) => state.locked[k])));
+    const box = document.createElement("span"); box.className = "pk-todo";
+    if (todo.length) {
+      box.append("Still to do: ");
+      todo.forEach((p, i) => {
+        const a = document.createElement("a"); a.href = p + ".html"; a.textContent = PAGE_NAMES[p] + (p === PAGE ? " (this page)" : "");
+        box.append(a); if (i < todo.length - 1) box.append(" · ");
+      });
+    } else box.textContent = "All pages done. Tap Save my picks on the Home page.";
+    msg.append(box);
   }
 
   function picks() {
