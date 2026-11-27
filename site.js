@@ -137,165 +137,135 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---------- Wipe-to-clean scene ----------
-  // The dirty photo is painted on a canvas over the clean one; the cursor (or a sideways swipe) erases it.
-  // Page scrolling is never held. Without JS the clean photo simply shows.
+  // ---------- Self-rinsing clean scene ----------
+  // When the photo is on screen, streams of water run down it and wash the grime (a canvas over the clean
+  // photo) away from the top down. It holds clean, the grime slowly regrows, then it rinses again.
+  // No interaction needed and page scrolling is never held. Without JS the clean photo simply shows.
   const scene = document.querySelector("[data-clean-scene]");
   if (scene) {
     const stage = scene.querySelector(".clean-sticky");
     const before = stage.querySelector("img:not(.clean-after)");
-    const hint = scene.querySelector(".clean-hint");
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (hint) hint.textContent = coarse ? "Keep scrolling to wash it" : "Move your cursor across the photo to clean it";
-    const canvas = document.createElement("canvas");
-    canvas.className = "clean-canvas";
-    canvas.setAttribute("aria-hidden", "true");
-    stage.insertBefore(canvas, stage.querySelector(".clean-shade"));
-    // Water layer: a wet sheen that dries off and droplets that spray from the cleaning edge (skipped for reduced motion).
-    const fx = document.createElement("canvas");
-    fx.className = "clean-fx";
-    fx.setAttribute("aria-hidden", "true");
-    stage.insertBefore(fx, stage.querySelector(".clean-shade"));
-    const fxc = fx.getContext("2d");
-    const sheens = [], drops = [];
-    let fxRunning = false, fxLast = 0;
-    const splash = (x, y, rad, count) => {
-      if (reduceMotion) return;
-      sheens.push({ x, y, r: rad, age: 0 });
-      if (sheens.length > 70) sheens.shift();
-      const unit = fx.width / 900; // scale motion to the canvas size
-      for (let i = 0; i < count; i++) {
-        const a = Math.random() * Math.PI * 2, d = rad * (0.55 + Math.random() * 0.5), sp = (0.08 + Math.random() * 0.18) * unit;
-        drops.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.05 * unit,
-          s: (1.2 + Math.random() * 1.8) * Math.max(1, unit), age: 0, life: 420 + Math.random() * 560 });
-      }
-      if (drops.length > 260) drops.splice(0, drops.length - 260);
-      if (!fxRunning) { fxRunning = true; fxLast = performance.now(); requestAnimationFrame(fxFrame); }
-    };
-    const fxFrame = (now) => {
-      const dt = Math.min(50, now - fxLast); fxLast = now;
-      fxc.clearRect(0, 0, fx.width, fx.height);
-      const unit = fx.width / 900;
-      for (let i = sheens.length - 1; i >= 0; i--) { // wet look that dries over ~1.4s
-        const s = sheens[i]; s.age += dt;
-        const k = 1 - s.age / 1400;
-        if (k <= 0) { sheens.splice(i, 1); continue; }
-        const g = fxc.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
-        g.addColorStop(0, `rgba(200, 228, 255, ${0.22 * k})`); g.addColorStop(0.6, `rgba(200, 228, 255, ${0.1 * k})`); g.addColorStop(1, "rgba(200, 228, 255, 0)");
-        fxc.fillStyle = g; fxc.beginPath(); fxc.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxc.fill();
-      }
-      for (let i = drops.length - 1; i >= 0; i--) { // droplets fly out, fall a little and fade
-        const p = drops[i]; p.age += dt;
-        if (p.age >= p.life) { drops.splice(i, 1); continue; }
-        p.vy += 0.0009 * unit * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        const k = 1 - p.age / p.life;
-        // a short see-through streak along the direction of travel reads as flying water, not beads
-        fxc.strokeStyle = `rgba(225, 242, 255, ${0.68 * k})`; fxc.lineWidth = p.s; fxc.lineCap = "round";
-        fxc.beginPath(); fxc.moveTo(p.x - p.vx * 28, p.y - p.vy * 28); fxc.lineTo(p.x, p.y); fxc.stroke();
-        fxc.fillStyle = `rgba(255, 255, 255, ${0.55 * k})`; // glint at the leading edge
-        fxc.beginPath(); fxc.arc(p.x, p.y, p.s * 0.45, 0, Math.PI * 2); fxc.fill();
-      }
-      if (sheens.length || drops.length) requestAnimationFrame(fxFrame);
-      else { fxRunning = false; fxc.clearRect(0, 0, fx.width, fx.height); }
-    };
-    const ctx = canvas.getContext("2d");
-    const COLS = 32, ROWS = 18; // coverage grid: finish once most cells are wiped
-    const DONE_AT = 0.55;
-    const REGROW_AFTER = 2500, REGROW_MS = 6000; // keep REGROW_MS in sync with .is-regrow in styles.css
-    let cells = null, wiped = 0, width = 0, last = null, done = false;
+    const shade = stage.querySelector(".clean-shade");
+    const mk = (cls) => { const c = document.createElement("canvas"); c.className = cls; c.setAttribute("aria-hidden", "true"); stage.insertBefore(c, shade); return c; };
+    const grime = mk("clean-canvas"), water = mk("clean-fx");
+    const g = grime.getContext("2d"), w = water.getContext("2d");
+    const COLS = 32, ROWS = 18, DONE_AT = 0.9;     // coverage grid: fade the rest once 90% is washed
+    const HOLD = 3000, REGROW = 6000, REST = 1500;  // keep REGROW in sync with .is-regrow in styles.css
+    let cells, washed = 0, width = 0, streams = [], running = false, inView = false, phase = "idle", last = 0, startedAt = 0;
 
-    const draw = () => {
-      if (done || !before.naturalWidth) return;
+    const paintGrime = () => {
+      if (!before.naturalWidth) return false;
       const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (Math.round(r.width) === width && canvas.height) return; // ignore height-only resizes (mobile URL bar)
       width = Math.round(r.width);
-      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
-      fx.width = canvas.width; fx.height = canvas.height;
-      // object-fit: cover, same as the <img>
-      const s = Math.max(canvas.width / before.naturalWidth, canvas.height / before.naturalHeight);
-      const w = before.naturalWidth * s, h = before.naturalHeight * s;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.drawImage(before, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-      cells = new Uint8Array(COLS * ROWS); wiped = 0; last = null;
+      grime.width = water.width = Math.round(r.width * dpr);
+      grime.height = water.height = Math.round(r.height * dpr);
+      const s = Math.max(grime.width / before.naturalWidth, grime.height / before.naturalHeight); // object-fit: cover
+      const iw = before.naturalWidth * s, ih = before.naturalHeight * s;
+      g.globalCompositeOperation = "source-over";
+      g.drawImage(before, (grime.width - iw) / 2, (grime.height - ih) / 2, iw, ih);
+      cells = new Uint8Array(COLS * ROWS); washed = 0;
       scene.classList.add("is-wipe");
+      return true;
     };
-    const brush = (x, y, size) => {
-      const rad = size || Math.max(45, canvas.width * 0.07);
-      const g = ctx.createRadialGradient(x, y, rad * 0.35, x, y, rad);
-      g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
-      const cx = Math.floor((x / canvas.width) * COLS), cy = Math.floor((y / canvas.height) * ROWS);
-      const span = Math.ceil(((rad * 0.6) / canvas.width) * COLS);
-      for (let i = -span; i <= span; i++) for (let j = -span; j <= span; j++) {
-        const gx = cx + i, gy = cy + j, k = gy * COLS + gx;
-        if (gx >= 0 && gx < COLS && gy >= 0 && gy < ROWS && !cells[k]) { cells[k] = 1; wiped++; }
+    const erase = (x, y, rad) => {
+      const grd = g.createRadialGradient(x, y, rad * 0.3, x, y, rad);
+      grd.addColorStop(0, "rgba(0,0,0,1)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+      const cx = Math.floor((x / grime.width) * COLS), cy = Math.floor((y / grime.height) * ROWS);
+      const span = Math.max(0, Math.floor(((rad * 0.6) / grime.width) * COLS));
+      for (let i = -span; i <= span; i++) {
+        const gx = cx + i, k = cy * COLS + gx;
+        if (gx >= 0 && gx < COLS && cy >= 0 && cy < ROWS && !cells[k]) { cells[k] = 1; washed++; }
       }
     };
-    const wipe = (e) => {
-      if (done || !cells) return;
-      const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
-      const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
-      ctx.globalCompositeOperation = "destination-out";
-      if (last) { // fill the gap between fast moves
-        const d = Math.hypot(x - last.x, y - last.y), step = Math.max(10, canvas.width * 0.02);
-        for (let t = step; t < d; t += step) brush(last.x + ((x - last.x) * t) / d, last.y + ((y - last.y) * t) / d);
-      }
-      brush(x, y); last = { x, y };
-      splash(x, y, Math.max(45, canvas.width * 0.07), 2);
-      scene.classList.add("has-wiped"); // hint steps aside once they've got it
-      finishIfClean();
+    const newStream = (W, H, delay) => ({
+      x: Math.random() * W, y: -Math.random() * H * 0.15, delay,
+      v: H * (0.00018 + Math.random() * 0.00022),        // px per ms: about 3-6 s top to bottom
+      wob: Math.random() * Math.PI * 2, wobAmp: W * (0.002 + Math.random() * 0.004),
+      w: W * (0.018 + Math.random() * 0.02), trail: [],
+    });
+    const startRinse = () => {
+      const W = grime.width, H = grime.height;
+      streams = Array.from({ length: Math.round(14 + W / 90) }, (_, i) => newStream(W, H, i * 90 + Math.random() * 600));
+      phase = "rinse"; startedAt = performance.now();
+      scene.classList.remove("is-clean", "is-regrow");
+      loop();
     };
-    // Phones reset when the photo is scrolled away (see below); computers regrow on a timer.
-    const finishIfClean = () => {
-      if (wiped / cells.length <= DONE_AT) return;
-      done = true; scene.classList.add("is-clean");
-      if (!coarse) setTimeout(regrow, REGROW_AFTER);
-    };
-    // After a full clean, the grime slowly grows back so the next visitor (or another pass) can clean it again.
-    const regrow = () => {
-      done = false; width = 0; draw();           // repaint the dirty photo while it's invisible
-      scene.classList.add("is-regrow");          // slow fade-in instead of the quick fade-out
-      scene.classList.remove("is-clean", "has-wiped");
-      setTimeout(() => scene.classList.remove("is-regrow"), REGROW_MS);
-    };
-    stage.addEventListener("pointermove", wipe);
-    ["pointerleave", "pointercancel", "pointerup"].forEach((ev) => stage.addEventListener(ev, () => { last = null; }));
-    before.loading = "eager"; // the canvas needs this photo up front
-    before.addEventListener("load", draw);
-    if (before.decode) before.decode().then(draw, () => {});
-    if (before.complete && before.naturalWidth) draw();
-    window.addEventListener("resize", draw);
-
-    // Phones: scrolling past sweeps a cleaning path back and forth across the photo, row by row,
-    // like working a driveway. The page is never pinned. A finger drag still cleans too.
-    if (coarse) {
-      const SWEEP_ROWS = 5;
-      let swept = 0, ticking = false, sweepSteps = 0;
-      const sweep = () => {
-        ticking = false;
-        if (!cells) return;
-        const r = stage.getBoundingClientRect(), vh = window.innerHeight;
-        // Photo is back below the screen: put the grime back so scrolling down cleans it again.
-        if (r.top >= vh && (done || swept > 0)) { done = false; width = 0; swept = 0; draw(); scene.classList.remove("is-clean", "has-wiped"); return; }
-        if (done) return;
-        // 0 as the photo's top enters the bottom of the screen, 1 as it reaches the top
-        const p = Math.min(1, Math.max(0, (vh - r.top) / vh));
-        const size = (canvas.height / SWEEP_ROWS) * 0.75;
-        ctx.globalCompositeOperation = "destination-out";
-        while (swept < p) {
-          swept = Math.min(p, swept + 0.003);
-          const row = Math.min(SWEEP_ROWS - 1, Math.floor(swept * SWEEP_ROWS)), f = swept * SWEEP_ROWS - row;
-          const across = row % 2 ? 1 - f : f;
-          const bx = across * canvas.width, by = ((row + 0.5) / SWEEP_ROWS) * canvas.height;
-          brush(bx, by, size);
-          if (++sweepSteps % 4 === 0) splash(bx, by, size, 3);
+    const loop = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+    const frame = (now) => {
+      const dt = Math.min(50, now - last); last = now;
+      const W = water.width, H = water.height, t = now - startedAt;
+      w.clearRect(0, 0, W, H);
+      if (phase === "rinse") {
+        g.globalCompositeOperation = "destination-out";
+        streams.forEach((s) => {
+          if (t < s.delay) return;
+          if (s.y < H + s.w * 2) {
+            s.y += s.v * dt * (1 + Math.min(1, s.y / H) * 0.6); // speeds up a little as it runs down
+            s.wob += dt * 0.004;
+            s.x += Math.sin(s.wob) * s.wobAmp * 0.08;
+            erase(s.x, s.y, s.w);
+            s.trail.push({ x: s.x, y: s.y });
+          }
+          // the wet trail spreads sideways over time so neighbouring streams join up
+          if (s.trail.length > 4) {
+            const p = s.trail[Math.floor(Math.random() * s.trail.length)];
+            erase(p.x + (Math.random() - 0.5) * s.w * 2, p.y, s.w * (1.2 + Math.min(2.2, t / 2500)));
+          }
+          // the visible water: a faint wet film along the run, and a thin see-through streak that fades toward the top
+          w.lineCap = "round"; w.lineJoin = "round";
+          if (s.trail.length > 2) {
+            w.strokeStyle = "rgba(210, 235, 255, 0.07)"; w.lineWidth = s.w * 1.3;
+            w.beginPath(); w.moveTo(s.trail[0].x, s.trail[0].y);
+            for (let i = 3; i < s.trail.length; i += 3) w.lineTo(s.trail[i].x, s.trail[i].y);
+            w.stroke();
+          }
+          const len = Math.min(s.trail.length, 30);
+          if (len > 2 && s.y < H + s.w * 2) {
+            const tail = s.trail.slice(-len), a = tail[0];
+            const grad = w.createLinearGradient(a.x, a.y, s.x, s.y);
+            grad.addColorStop(0, "rgba(230, 244, 255, 0)"); grad.addColorStop(1, "rgba(230, 244, 255, 0.42)");
+            w.strokeStyle = grad; w.lineWidth = Math.max(1.5, s.w * 0.22);
+            w.beginPath(); w.moveTo(a.x, a.y); tail.forEach((q) => w.lineTo(q.x, q.y)); w.stroke();
+            w.fillStyle = "rgba(255, 255, 255, 0.5)"; // small glint at the leading edge
+            w.beginPath(); w.arc(s.x, s.y, Math.max(1.2, s.w * 0.14), 0, Math.PI * 2); w.fill();
+          }
+        });
+        if (washed / cells.length > DONE_AT || t > 9000) {
+          phase = "hold"; startedAt = now; scene.classList.add("is-clean");
         }
-        scene.classList.toggle("has-wiped", swept > 0.35);
-        if (swept >= 1) { done = true; scene.classList.add("is-clean"); } // the whole path ran: fade the last bits
-      };
-      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
-    }
-    console.assert(DONE_AT > 0.5, "clean scene should need more than half wiped before finishing");
+      } else if (phase === "hold" && t > HOLD) {
+        // grime grows back slowly (CSS fade), then the next rinse runs if the photo is still on screen
+        paintGrime(); scene.classList.add("is-regrow"); scene.classList.remove("is-clean");
+        phase = "regrow"; startedAt = now;
+      } else if (phase === "regrow" && t > REGROW + REST) {
+        scene.classList.remove("is-regrow");
+        if (inView) startRinse(); else phase = "idle";
+      }
+      if (phase === "idle") { running = false; w.clearRect(0, 0, W, H); return; }
+      requestAnimationFrame(frame);
+    };
+
+    const begin = () => {
+      if (phase !== "idle" || !inView || !cells) return;
+      if (reduceMotion) { // no running water: a gentle one-time fade from dirty to clean
+        phase = "done"; scene.classList.add("is-clean"); return;
+      }
+      startRinse();
+    };
+    before.loading = "eager"; // the canvas needs this photo up front
+    const ready = () => { if (!cells && paintGrime()) begin(); };
+    before.addEventListener("load", ready);
+    if (before.decode) before.decode().then(ready, () => {});
+    if (before.complete && before.naturalWidth) ready();
+    window.addEventListener("resize", () => {
+      const r = stage.getBoundingClientRect();
+      if (Math.round(r.width) !== width && phase === "idle" && cells) paintGrime(); // ignore height-only resizes (mobile URL bar)
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; begin(); }, { threshold: 0.35 }).observe(stage);
+    } else { inView = true; begin(); }
+    console.assert(DONE_AT > 0.5 && REGROW > 0, "rinse settings look wrong");
   }
 
   // ---------- Service area: town lookup ----------
